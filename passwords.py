@@ -16,11 +16,23 @@ def hash_password(password):
 
 def verify_password(password, stored):
     try:
-        _, n, r, p, salt, digest = stored.split("$")
-        check = hashlib.scrypt(password.encode("utf-8"), salt=bytes.fromhex(salt),
-                               n=int(n), r=int(r), p=int(p), dklen=32)
+        method, *parameters, salt, digest = stored.split("$")
+        if method == "scrypt":
+            n, r, p = map(int, parameters)
+            salt_bytes = bytes.fromhex(salt)
+            digest_size, max_memory = 32, 0
+        elif method.startswith("scrypt:") and not parameters:
+            # Werkzeug-ийн scrypt форматад давс нь hex бус, энгийн текст байдаг.
+            n, r, p = map(int, method.split(":")[1:])
+            salt_bytes = salt.encode("utf-8")
+            digest_size, max_memory = 64, 64 * 1024 * 1024
+        else:
+            return False
+
+        check = hashlib.scrypt(password.encode("utf-8"), salt=salt_bytes, n=n, r=r,
+                               p=p, dklen=digest_size, maxmem=max_memory)
         return hmac.compare_digest(check.hex(), digest)
-    except (ValueError, AttributeError):
+    except (ValueError, AttributeError, TypeError, OverflowError):
         return False
 
 
