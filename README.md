@@ -9,16 +9,25 @@
 2. Терминалд: `python3 server.py`
 3. Хөтчөөр: http://localhost:3000 (админ: http://localhost:3000/admin)
 
-## Интернетэд байршуулах (deploy)
+## AIDO Lab-д байршуулах
 
-- Эхлүүлэх команд: `Procfile` дотор бий (`web: python server.py`).
-- Сервер `PORT` хувьсагчийг автоматаар уншина.
-- `.env` файл GitHub руу ордоггүй. Тиймээс платформын **Environment variables** хэсэгт дараах 5 утгыг нэмнэ:
-  - `SUPABASE_URL`
-  - `SUPABASE_ANON_KEY`: `sb_publishable_...` түлхүүр
-  - `SUPABASE_SECRET_KEY`: `sb_secret_...` түлхүүр
-  - `OPENAI_API_KEY`
-  - `CHIMEGE_TOKEN`: яриаг текст болгох Chimege API токен
+Python 3.10 буюу түүнээс шинэ хувилбар ашиглана.
+
+| Тохиргоо | Команд |
+| --- | --- |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `python server.py` |
+
+Платформ `PORT` өгвөл сервер тэр порт дээр `0.0.0.0` хаягаар хүсэлт хүлээн авна.
+Сервер тохиргоог орчны хувьсагчаас уншина. Компьютер дээр ажиллуулах үед дутуу утгыг `.env` файлаас авна.
+
+Платформын орчны хувьсагчийн тохиргоонд дараах утгуудыг оруулна.
+
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY` (`sb_publishable_...` түлхүүр)
+- `SUPABASE_SECRET_KEY` (`sb_secret_...` түлхүүр)
+- `OPENAI_API_KEY`
+- `CHIMEGE_TOKEN` (яриаг текст болгох боломжийг ашиглах үед)
 
 ## Анх удаа тохируулах
 

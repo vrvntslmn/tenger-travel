@@ -15,14 +15,13 @@ from urllib.parse import parse_qs
 
 import admin
 import ai_assistant
-from config import BASE_DIR, CHIMEGE_TOKEN, OPENAI_API_KEY as OPENAI_KEY, open_https, supabase  # 1. .env-ээс тохиргоо уншина
+from config import BASE_DIR, CHIMEGE_TOKEN, OPENAI_API_KEY as OPENAI_KEY, open_https, supabase
 
 PUBLIC_DIR = BASE_DIR / "public"
-# Өөрийн компьютер дээр: http://localhost:3000
-# Интернетийн сервер дээр: платформ PORT-ыг өөрөө өгнө, тэгээд гаднаас хандах боломжтой болгоно
-PORT = int(os.environ.get("PORT", 3000))
-# Сервер дээр гаднаас хандах ёстой тул "" (бүх сүлжээ), өөрийн компьютер дээр зөвхөн localhost
-HOST = "" if "PORT" in os.environ else "127.0.0.1"
+# Платформ PORT өгсөн үед бүх сүлжээний хаягаар хүсэлт хүлээн авна.
+# Дотооддоо http://localhost:3000 хаягаар ажиллана.
+PORT = int(os.environ.get("PORT", "3000"))
+HOST = "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"
 
 
 # 2. Supabase-ээс аяллын жагсаалт авах (түлхүүр зөвхөн сервер дээр үлдэнэ)
@@ -262,5 +261,6 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print(f"Сайт ажиллаж байна: http://localhost:{PORT}  (зогсоох: Ctrl+C)")
-    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
+    with ThreadingHTTPServer((HOST, PORT), Handler) as server:
+        print(f"Сервер {HOST}:{server.server_port} дээр хүсэлт хүлээж байна.", flush=True)
+        server.serve_forever()
