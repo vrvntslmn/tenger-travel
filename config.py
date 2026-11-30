@@ -33,7 +33,8 @@ def setting(name):
     return (os.environ.get(name) or _file_env.get(name, "")).strip()
 
 
-SUPABASE_URL = setting("SUPABASE_URL").rstrip("/")
+# Supabase-ээс төслийн URL эсвэл REST API-ийн URL хуулсан байж болно.
+SUPABASE_URL = setting("SUPABASE_URL").rstrip("/").removesuffix("/rest/v1")
 SUPABASE_ANON_KEY = setting("SUPABASE_ANON_KEY")      # Нийтийн хуудсанд (зөвхөн унших)
 SUPABASE_SECRET_KEY = setting("SUPABASE_SECRET_KEY")  # Админ хэсэгт (бүх эрхтэй)
 OPENAI_API_KEY = setting("OPENAI_API_KEY")
