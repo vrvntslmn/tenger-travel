@@ -15,7 +15,7 @@ from urllib.parse import parse_qs
 
 import admin
 import ai_assistant
-from config import BASE_DIR, CHIMEGE_TOKEN, OPENAI_API_KEY as OPENAI_KEY, open_https, supabase
+from config import BASE_DIR, CHIMEGE_TOKEN, OPENAI_API_KEY as OPENAI_KEY, TRIPS_TABLE, open_https, supabase
 
 PUBLIC_DIR = BASE_DIR / "public"
 # Платформ PORT өгсөн үед бүх сүлжээний хаягаар хүсэлт хүлээн авна.
@@ -26,7 +26,7 @@ HOST = "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"
 
 # 2. Supabase-ээс аяллын жагсаалт авах (түлхүүр зөвхөн сервер дээр үлдэнэ)
 def get_trips():
-    return supabase("GET", "trips?select=id,name,days,price,description&order=id")
+    return supabase("GET", f"{TRIPS_TABLE}?select=id,name,days,price,description&order=id")
 
 
 # 3. Нэг аяллыг карт болгох

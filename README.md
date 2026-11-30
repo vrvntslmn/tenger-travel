@@ -31,5 +31,9 @@ Python 3.10 буюу түүнээс шинэ хувилбар ашиглана.
 
 ## Анх удаа тохируулах
 
-1. Supabase → SQL Editor дээр `supabase_trips.sql`, `supabase_admins.sql` файлуудыг ажиллуулна.
-2. Админ нэмэх: `python3 create_admin.py`
+Сайт Supabase-ийн `tours` болон `travel_admins` хүснэгтийг ашиглана.
+
+1. Шинэ Supabase төсөлд хүснэгтүүдийг үүсгэхдээ SQL Editor дээр `supabase_trips.sql`, `supabase_admins.sql` файлуудыг ажиллуулна.
+2. Админ нэмэхдээ `python3 create_admin.py` ажиллуулна.
+
+Өмнөх `trips` эсвэл `admins` хүснэгттэй төсөлд харгалзах `SUPABASE_TRIPS_TABLE=trips` эсвэл `SUPABASE_ADMINS_TABLE=admins` тохиргоог нэмнэ.

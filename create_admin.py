@@ -8,7 +8,7 @@ import getpass
 import re
 import urllib.error
 
-from config import supabase
+from config import ADMINS_TABLE, supabase
 from passwords import hash_password
 
 
@@ -25,7 +25,7 @@ def main():
 
     try:
         # Ийм нэртэй админ байвал нууц үгийг нь шинэчилнэ
-        supabase("POST", "admins?on_conflict=username",
+        supabase("POST", f"{ADMINS_TABLE}?on_conflict=username",
                  body={"username": username, "password_hash": hash_password(password)},
                  secret=True, prefer="resolution=merge-duplicates,return=minimal")
     except urllib.error.HTTPError as error:

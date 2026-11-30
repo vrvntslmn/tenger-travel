@@ -10,7 +10,7 @@ import urllib.error
 from http.cookies import SimpleCookie
 from urllib.parse import parse_qs, quote, urlsplit
 
-from config import supabase
+from config import ADMINS_TABLE, TRIPS_TABLE, supabase
 from passwords import DUMMY_HASH, verify_password
 
 COOKIE = "tt_admin"
@@ -49,7 +49,7 @@ def record_fail(ip):
 
 def check_login(username, password):
     try:
-        rows = supabase("GET", f"admins?select=password_hash&username=eq.{quote(username)}", secret=True)
+        rows = supabase("GET", f"{ADMINS_TABLE}?select=password_hash&username=eq.{quote(username)}", secret=True)
     except urllib.error.URLError as error:
         print("Админ шалгах алдаа:", error)
         return False
@@ -183,7 +183,7 @@ def trip_form(session, action, trip, errors, submit_label):
 
 
 def get_trip(trip_id):
-    rows = supabase("GET", f"trips?select=id,name,days,price,description&id=eq.{trip_id}", secret=True)
+    rows = supabase("GET", f"{TRIPS_TABLE}?select=id,name,days,price,description&id=eq.{trip_id}", secret=True)
     return rows[0] if rows else None
 
 
@@ -215,7 +215,7 @@ def page_login(handler, error=""):
 
 def page_list(handler, session, message=""):
     try:
-        trips = supabase("GET", "trips?select=id,name,days,price,description&order=id", secret=True)
+        trips = supabase("GET", f"{TRIPS_TABLE}?select=id,name,days,price,description&order=id", secret=True)
     except urllib.error.URLError as error:
         print("Аялал унших алдаа:", error)
         trips, message = [], ""
@@ -321,7 +321,7 @@ def handle(handler, method):
             trip, errors = validate_trip(form)
             if errors:
                 return page_form(handler, session, "Шинэ аялал нэмэх", "/admin/new", trip, errors, "Нэмэх")
-            supabase("POST", "trips", body=trip, secret=True, prefer="return=minimal")
+            supabase("POST", TRIPS_TABLE, body=trip, secret=True, prefer="return=minimal")
             return redirect(handler, "/admin?msg=added")
 
         if path in ("/admin/edit", "/admin/delete"):
@@ -338,13 +338,13 @@ def handle(handler, method):
                 trip, errors = validate_trip(form)
                 if errors:
                     return page_form(handler, session, "Аялал засах", action, trip, errors, "Хадгалах")
-                supabase("PATCH", f"trips?id=eq.{trip_id}", body=trip, secret=True, prefer="return=minimal")
+                supabase("PATCH", f"{TRIPS_TABLE}?id=eq.{trip_id}", body=trip, secret=True, prefer="return=minimal")
                 return redirect(handler, "/admin?msg=saved")
 
             # Устгах: GET бол эхлээд асууна, зөвхөн "Тийм" дарсан үед (POST) устгана
             if method == "GET":
                 return page_confirm_delete(handler, session, existing)
-            supabase("DELETE", f"trips?id=eq.{trip_id}", secret=True, prefer="return=minimal")
+            supabase("DELETE", f"{TRIPS_TABLE}?id=eq.{trip_id}", secret=True, prefer="return=minimal")
             return redirect(handler, "/admin?msg=deleted")
 
     except urllib.error.URLError as error:

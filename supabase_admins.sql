@@ -4,7 +4,7 @@
 -- Админ нэмэхдээ терминалд:  python3 create_admin.py
 -- =====================================================
 
-create table if not exists public.admins (
+create table if not exists public.travel_admins (
   id            bigint generated always as identity primary key,
   username      text not null unique,          -- Нэвтрэх нэр
   password_hash text not null,                 -- Шифрлэсэн нууц үг (жинхэнэ нууц үг хадгалагдахгүй)
@@ -14,5 +14,5 @@ create table if not exists public.admins (
 -- Хамгаалалт асаах. Ямар ч дүрэм (policy) нэмээгүй тул
 -- вэбсайтын зочид энэ хүснэгтийг огт харж чадахгүй.
 -- Зөвхөн сервер дээрх нууц (secret) түлхүүрээр хандана.
-alter table public.admins enable row level security;
-revoke all on public.admins from anon, authenticated;
+alter table public.travel_admins enable row level security;
+revoke all on public.travel_admins from anon, authenticated;

@@ -39,6 +39,8 @@ SUPABASE_ANON_KEY = setting("SUPABASE_ANON_KEY")      # Нийтийн хууд�
 SUPABASE_SECRET_KEY = setting("SUPABASE_SECRET_KEY")  # Админ хэсэгт (бүх эрхтэй)
 OPENAI_API_KEY = setting("OPENAI_API_KEY")
 CHIMEGE_TOKEN = setting("CHIMEGE_TOKEN")
+TRIPS_TABLE = setting("SUPABASE_TRIPS_TABLE") or "tours"
+ADMINS_TABLE = setting("SUPABASE_ADMINS_TABLE") or "travel_admins"
 
 missing = [k for k, v in {
     "SUPABASE_URL": SUPABASE_URL, "SUPABASE_ANON_KEY": SUPABASE_ANON_KEY,
